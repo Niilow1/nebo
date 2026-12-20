@@ -1,0 +1,47 @@
+name: Nebo Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: nebo-pages
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.3'
+          channel: stable
+          cache: true
+      - uses: actions/configure-pages@v5
+        id: pages
+      - run: flutter pub get
+      - run: flutter build web --release --no-web-resources-cdn --base-href "${BASE%/}/"
+        env:
+          BASE: ${{ steps.pages.outputs.base_path }}
+      - run: python3 tool/pwa.py
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: build/web
+      - uses: actions/deploy-pages@v4
+        id: deploy
+      - name: QR
+        env:
+          SITE: ${{ steps.deploy.outputs.page_url }}
+        run: |
+          pip install 'qrcode[pil]==8.3'
+          python3 -c "import os,qrcode; qrcode.make(os.environ['SITE']).save('nebo-qr.png')"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nebo-qr
+          path: nebo-qr.png
