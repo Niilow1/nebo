@@ -23,17 +23,16 @@ jobs:
           flutter-version: '3.50.3'
           channel: stable
           cache: true
-      - uses: actions/configure-pages@v5
-        id: pages
       - run: flutter pub get
       - run: flutter build web --release --no-web-resources-cdn --dart-define="WATER_PROXY=$WATER_PROXY" --base-href "${BASE%/}/"
         env:
           WATER_PROXY: ${{ vars.WATER_PROXY }}
-          BASE: ${{ steps.pages.outputs.base_path }}
+          BASE: /${{ github.event.repository.name }}
       - run: python3 tool/pwa.py
       - uses: actions/upload-pages-artifact@v3
         with:
           path: build/web
+      - uses: actions/configure-pages@v5
       - uses: actions/deploy-pages@v4
         id: deploy
       - name: QR
