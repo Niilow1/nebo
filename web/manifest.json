@@ -1,0 +1,25 @@
+{
+  "name": "Небо",
+  "short_name": "Небо",
+  "lang": "ru",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#101c49",
+  "background_color": "#101c49",
+  "icons": [
+    {
+      "src": "icons/nebo-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/nebo-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

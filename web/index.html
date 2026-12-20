@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<base href="$FLUTTER_BASE_HREF">
+<meta charset="utf-8">
+<title>Небо</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Небо">
+<meta name="theme-color" media="(prefers-color-scheme:light)" content="#2767c6">
+<meta name="theme-color" media="(prefers-color-scheme:dark)" content="#101c49">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/nebo-180.png">
+<link rel="icon" href="icons/nebo-32.png">
+<link rel="manifest" href="manifest.json">
+<style>
+html,body{height:100%;margin:0;overscroll-behavior:none;overflow:hidden;background:#101c49;color:white;font:16px -apple-system,system-ui,sans-serif;touch-action:manipulation}
+#launch{position:fixed;inset:0;display:grid;place-content:center;background:linear-gradient(#101c49,#2767c6);text-align:center}
+#launch img{border-radius:24px;margin:auto}
+#hint{position:fixed;z-index:2147483646;bottom:calc(16px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(82vw,360px);padding:16px;background:#fff;color:#101c49;border-radius:22px;box-shadow:0 6px 32px #0004}
+#hint:after{content:"";position:absolute;bottom:-9px;left:48%;border:10px solid white;transform:rotate(45deg)}
+button{float:right;border:0;border-radius:24px;background:#ffcf51;color:#142042;font-size:20px;width:40px;height:40px;margin-left:10px}
+</style>
+</head>
+<body>
+<div id="launch"><img width="92" height="92" src="icons/nebo-180.png" alt=""><h2>Небо</h2></div>
+<aside id="hint" hidden><button aria-label="Закрыть" id="closeHint">×</button>Нажми «Поделиться» → «На экран Домой»</aside>
+<script>
+const hint=document.getElementById('hint');
+window.addEventListener('flutter-first-frame',()=>{
+ document.getElementById('launch').hidden=true;
+ document.getElementById('launch').style.display='none';
+ const ua=navigator.userAgent;
+ if(/iPhone|iPad|iPod/.test(ua)&&/Safari/.test(ua)&&!/CriOS|FxiOS|EdgiOS/.test(ua)&&!navigator.standalone&&!matchMedia('(display-mode: standalone)').matches){
+ try{if(!localStorage.getItem('nebo-install')){document.body.append(hint);hint.hidden=false;localStorage.setItem('nebo-install','1')}}catch{}
+ }
+});
+document.getElementById('closeHint').onclick=()=>hint.hidden=true;
+if('serviceWorker' in navigator)navigator.serviceWorker.register('nebo-sw.js',{updateViaCache:'none'}).catch(console.warn);
+</script>
+<script src="flutter_bootstrap.js" async></script>
+</body></html>

@@ -26,8 +26,9 @@ jobs:
       - uses: actions/configure-pages@v5
         id: pages
       - run: flutter pub get
-      - run: flutter build web --release --no-web-resources-cdn --base-href "${BASE%/}/"
+      - run: flutter build web --release --no-web-resources-cdn --dart-define="WATER_PROXY=$WATER_PROXY" --base-href "${BASE%/}/"
         env:
+          WATER_PROXY: ${{ vars.WATER_PROXY }}
           BASE: ${{ steps.pages.outputs.base_path }}
       - run: python3 tool/pwa.py
       - uses: actions/upload-pages-artifact@v3
@@ -39,7 +40,7 @@ jobs:
         env:
           SITE: ${{ steps.deploy.outputs.page_url }}
         run: |
-          pip install 'qrcode[pil]==8.3'
+          pip install 'qrcode[pil]>=8,<9'
           python3 -c "import os,qrcode; qrcode.make(os.environ['SITE']).save('nebo-qr.png')"
       - uses: actions/upload-artifact@v4
         with:

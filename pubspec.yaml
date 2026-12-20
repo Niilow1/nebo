@@ -1,0 +1,34 @@
+name: skyletter
+description: "A new Flutter project."
+publish_to: 'none'
+version: 0.7.2+9
+
+environment:
+  sdk: ^3.14.3
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  flutter_riverpod: ^2.6.1
+  shared_preferences: ^2.5.3
+  geolocator: ^14.0.2
+  http: ^1.4.0
+  share_plus: ^12.0.1
+  material_ui: ^1.1.0
+  flutter_map: 8.2.2
+  latlong2: 0.9.1
+  flutter_secure_storage: 10.0.0
+  lottie: ^3.8.2
+  sensors_plus: ^7.1.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/pets/
